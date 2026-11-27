@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Year Report of 2021 | 최소영 Soyeong Choi</title>
+
+<meta property="og:title" content="A Year Report of 2021 | 최소영 Soyeong Choi">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%232b2347%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%226%22%20width%3D%222%22%20height%3D%2220%22%20rx%3D%221%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #2b2347; --soft: #5f5b70; --mute: #8d8a99; --rule: #e4e3e8; --line: #d3d1da;
+    --gutter: 40px; --year: 132px;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  /* Scrolling still works; only the bar is hidden. */
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { font-family: var(--sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  em { font-style: italic; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
+  header.site { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: 34px; }
+  header.site .home { text-decoration: none; font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+  header.site .home span { display: block; font-weight: 400; color: var(--soft); }
+  header.site nav { display: flex; gap: 28px; padding-top: 2px; }
+  header.site nav a { text-decoration: none; color: var(--soft); padding-bottom: 3px; }
+  header.site nav a:hover { color: var(--ink); }
+  header.site nav a.on { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+
+  .hero { margin: 96px 0 72px; }
+  .hero p { margin: 0; font-weight: 300; font-size: clamp(40px, 6.6vw, 92px); line-height: 1.1; letter-spacing: -0.035em; }
+  .hero p + p { margin-top: 16px; font-weight: 400; font-size: clamp(17px, 1.8vw, 22px); color: var(--soft); letter-spacing: -0.01em; }
+  .page-head { margin: 96px 0 56px; font-weight: 300; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.1; letter-spacing: -0.035em; }
+
+  /* Year timeline shared by works and news: years on the left, a hairline, entries on the right. */
+  .timeline { position: relative; padding-bottom: 12svh; }
+  .timeline::before { content: ""; position: absolute; top: 12px; bottom: 0; left: var(--year); width: 1px; background: var(--line); }
+  .year-group { display: grid; grid-template-columns: var(--year) 1fr; padding-bottom: 48px; }
+  .year-group h2 { margin: 0; font-weight: 300; font-size: 28px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .year-group h2 span { position: sticky; top: 24px; display: inline-block; }
+  .year-group > :last-child { padding-left: 40px; min-width: 0; container-type: inline-size; }
+
+  /*
+   * Works: each one has a fixed slot sized for its large view, so nothing shifts while scrolling.
+   * A script sets --k from 0 (small) to 1 (large) as the slot nears the middle of the screen.
+   * --l: large height (fits the column and the screen), --s: small height.
+   */
+  .work {
+    --k: 0; --l: min(64svh, 100cqw / var(--r)); --s: min(250px, 58cqw / var(--r));
+    display: block; position: relative; height: calc(var(--l) + 96px); text-decoration: none; contain: size layout;
+  }
+  .work .in { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+  .work img { height: calc(var(--s) + (var(--l) - var(--s)) * var(--k)); width: auto; background: #f1f1f3; }
+  .work .t { display: block; margin-top: 12px; }
+  .work .ko { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+  .work .en { display: block; font-size: 13px; color: var(--soft); }
+  .work:hover .ko, .work:focus-visible .ko { text-decoration: underline; text-underline-offset: 4px; }
+  .work:focus-visible { outline: none; }
+  .work:focus-visible img { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  .news-list { list-style: none; margin: 0; padding: 0 0 8px; }
+  .news-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 0 0 18px; max-width: 760px; }
+  .news-list .month { color: var(--mute); font-variant-numeric: tabular-nums; }
+  .news-list a { text-underline-offset: 4px; }
+
+  .detail { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; grid-template-areas: "head figs" "body figs"; grid-template-rows: auto 1fr; gap: 0 64px; margin-top: 72px; align-items: start; }
+  .detail .head { grid-area: head; }
+  .detail .figs { grid-area: figs; }
+  .detail .body { grid-area: body; }
+  .detail .back { display: inline-block; margin-bottom: 36px; color: var(--soft); text-decoration: none; }
+  .detail .back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .detail h1 { margin: 0; font-weight: 600; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.3; letter-spacing: -0.025em; }
+  .detail .en { margin: 8px 0 0; font-size: 17px; color: var(--soft); }
+  .detail .facts { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--soft); }
+  .detail .text { margin-top: 40px; }
+  .detail .text p { margin: 0 0 1em; }
+  .detail .block { margin-top: 32px; font-size: 14px; color: var(--soft); }
+  .detail .block h2 { margin: 0 0 6px; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .detail .block a { color: var(--ink); text-underline-offset: 3px; }
+  .detail figure { margin: 0 0 32px; }
+  .detail figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
+
+  /* No portrait on the website (the artist asked to leave the photo out); its column stays as white space. */
+  .about > div { padding-left: 372px; }
+  .about h2 { margin: 0 0 18px; font-weight: 600; font-size: 20px; letter-spacing: -0.015em; }
+  .about h2.contact-head { margin-top: 56px; }
+  .about .statement { max-width: 660px; }
+  .about .statement p { margin: 0 0 1em; }
+  .about .statement.en { margin-top: 36px; color: var(--soft); font-size: 14px; }
+  .about .contact a { text-underline-offset: 3px; }
+
+  footer.site { margin-top: 96px; padding: 22px 0 44px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--mute); }
+
+  @media (max-width: 860px) {
+    .detail { grid-template-columns: 1fr; grid-template-areas: "head" "figs" "body"; margin-top: 48px; }
+    .detail .figs { margin-top: 36px; }
+    .detail .text { margin-top: 12px; }
+    .about > div { padding-left: calc(var(--year) + 40px); }
+  }
+  @media (max-width: 640px) {
+    :root { --gutter: 18px; --year: 0px; }
+    header.site { padding-top: 22px; }
+    header.site .home { font-size: 16px; }
+    header.site nav { gap: 16px; }
+    .hero { margin: 56px 0 40px; }
+    .page-head { margin: 56px 0 40px; }
+    .year-group { grid-template-columns: 1fr; }
+    .year-group h2 { padding-left: 20px; margin-bottom: 8px; font-size: 24px; }
+    .year-group > :last-child { padding-left: 20px; }
+    .work { height: calc(var(--l) + 84px); }
+    .about > div { padding-left: 20px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="home" href="../index.html">최소영<span>Soyeong Choi</span></a>
+  <nav><a href="../index.html" class="on" aria-current="page">Works</a><a href="../news.html">News</a><a href="../about.html">About</a></nav>
+</header>
+<main class="detail">
+  <div class="head">
+    <a class="back" href="../index.html">← Works</a>
+    <h1>A Year Report of 2021</h1>
+    
+    <p class="facts">2022, digital printing, 100 x 240 cm, 2 pieces</p>
+  </div>
+  <div class="figs"><figure><img src="../media/work-2022-a-year-report-of-2021/cover.jpg" width="1400" height="889" alt="" loading="lazy"><figcaption>석사학위청구전 설치 전경, 2022</figcaption></figure>
+<figure><img src="../media/work-2022-a-year-report-of-2021/01.jpg" width="1400" height="933" alt="" loading="lazy"><figcaption>개인전 〈낮게 흐르는 물〉 설치 전경, 응암공업사, 2025</figcaption></figure>
+<figure><img src="../media/work-2022-a-year-report-of-2021/02.jpg" width="1400" height="933" alt="" loading="lazy"><figcaption>QR 코드 디테일</figcaption></figure></div>
+  <div class="body">
+    <div class="text"><p>경찰청 통계에 따르면 강력범죄 피해자의 86.3%가 여성이지만, 여성혐오 범죄는 여전히 '근거 없는 피해의식'으로 쉽게 치부됩니다. 이 현실을 짚기 위해 2021년 한 해 동안 포털사이트에 보도된 여성혐오 범죄 기사를 1사건 1기사 원칙으로 수집하고, 총 7,200페이지 분량의 기사를 1,132개의 서로 다른 QR코드로 시각화했습니다. 1년 치 개별 사건을 한눈에 마주하게 하여, 우리가 잘 인식하지 못하고 애써 보려 하지 않았던 현실을 드러냅니다.</p>
+<p>석사학위 논문 「여성혐오 범죄 인식변화를 위한 NFT 아트」(2022)의 작품으로, 월별 및 연간 이미지 보고서 13점을 NFT로 발행하고 수익금을 여성 범죄 피해자 지원 단체에 기부하는 방안을 제시했습니다. 개인전 〈낮게 흐르는 물〉에서는 '여정'을 시작한 실이 마주한 사회로 다시 소개했습니다.</p></div>
+    
+    <div class="block"><h2>Exhibitions</h2>2025. 11. 16 – 11. 30 개인전 <em>&lt;낮게 흐르는 물&gt;</em>, 응암공업사, 서울<br>2022. 12. 22 – 2023. 1. 22 단체전 <em>&lt;PINK FLASH - SANJIRO 31&gt;</em>, 갤러리 레미콘, 제주</div>
+    
+  </div>
+</main>
+<footer class="site">© 2026 최소영 Soyeong Choi</footer>
+</div>
+
+</body>
+</html>
